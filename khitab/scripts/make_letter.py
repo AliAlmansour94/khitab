@@ -150,14 +150,17 @@ def base_document(cfg, cfg_dir):
     sec.bottom_margin = Cm(3 if ftr_img else 2)
     sec.header_distance = sec.footer_distance = Cm(0.6)
     width = sec.page_width - Cm(1.2)
+    bleed = -((sec.left_margin - Cm(0.6)) / 360000)  # cm: يمد الفقرة خارج الهوامش لتتسع الصورة وتتوسط
     if hdr_img:
         p = sec.header.paragraphs[0]
         set_par(p, CENTER)
+        ppr(p).append(_bleed(bleed))
         p.add_run().add_picture(hdr_img, width=width)
         sec.header_distance = Cm(0.3)
     if ftr_img:
         p = sec.footer.paragraphs[0]
         set_par(p, CENTER)
+        ppr(p).append(_bleed(bleed))
         p.add_run().add_picture(ftr_img, width=width)
         sec.footer_distance = Cm(0.3)
     return doc, bool(hdr_img)
@@ -182,7 +185,7 @@ def main():
     signer = signers[sk]
 
     font = cfg.get('font', 'Sakkal Majalla')
-    size = float(cfg.get('font_size', 16))
+    size = float(cfg.get('font_size', 15))
     small = max(size - 3, 10)
 
     if v.get('date_text'):
@@ -214,7 +217,6 @@ def main():
     for old in tblPr.findall(qn('w:tblW')):
         tblPr.remove(old)
     tblPr.append(tw)
-    lay = OxmlElement('w:tblLayout'); lay.set(qn('w:type'), 'fixed'); tblPr.append(lay)
     for col, w in zip(t.columns, widths):
         col.width = w
     for i, (k, val) in enumerate(fields):
@@ -308,21 +310,29 @@ def _sort(el, order):
     key = lambda c: order.index(c.tag.split('}')[1]) if c.tag.split('}')[1] in order else len(order)
     for c in kids:
         el.remove(c)
-    seen = set()
+    last = {}
+    for c in kids:  # كل عنصر مسموح مرة واحدة في المواصفة: نُبقي آخر نسخة
+        n = c.tag.split('}')[1]
+        if n in order:
+            last[n] = c
     for c in sorted(kids, key=key):
-        name = c.tag.split('}')[1]
-        if name in seen and name in ('jc', 'spacing', 'bidi', 'bidiVisual', 'tblBorders'):
+        n = c.tag.split('}')[1]
+        if n in order and last[n] is not c:
             continue
-        seen.add(name)
         el.append(c)
 
 
 def tidy(doc):
-    root = doc.element.body
-    for pp in root.iter(qn('w:pPr')):
-        _sort(pp, PPR_ORDER)
-    for tp in root.iter(qn('w:tblPr')):
-        _sort(tp, TBL_ORDER)
+    roots = [doc.element.body]
+    for sec in doc.sections:
+        for hf in (sec.header, sec.footer):
+            if not hf.is_linked_to_previous:
+                roots.append(hf._element)
+    for root in roots:
+        for pp in root.iter(qn('w:pPr')):
+            _sort(pp, PPR_ORDER)
+        for tp in root.iter(qn('w:tblPr')):
+            _sort(tp, TBL_ORDER)
 
 
 def _ind(start_cm, first=0.0):
@@ -331,6 +341,13 @@ def _ind(start_cm, first=0.0):
     e.set(qn('w:right'), str(int(start_cm * 567)))
     if first:
         e.set(qn('w:firstLine'), str(int(first * 567)))
+    return e
+
+
+def _bleed(cm):
+    e = OxmlElement('w:ind')  # إزاحة سالبة متساوية للجانبين
+    e.set(qn('w:left'), str(int(cm * 567)))
+    e.set(qn('w:right'), str(int(cm * 567)))
     return e
 
 
