@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://claude.ai/customize/skills"><img src="https://img.shields.io/badge/2-Add_to_Claude-D97757?style=for-the-badge" alt="٢ أضفه إلى Claude"></a>
 &nbsp;
-<a href="https://github.com/A0794/khitab/releases/latest/download/khitab.skill"><img src="https://img.shields.io/badge/1-Download_skill-6E56CF?style=for-the-badge" alt="١ حمّل السكيل"></a>
+<a href="https://github.com/AliAlmansour94/khitab/releases/latest/download/khitab.skill"><img src="https://img.shields.io/badge/1-Download_skill-6E56CF?style=for-the-badge" alt="١ حمّل السكيل"></a>
 </p>
 
 صُمم للجمعيات الأهلية والجهات غير الربحية في السعودية، ويناسب أي جهة تكتب خطابات رسمية بالعربي.
@@ -52,7 +52,7 @@
 <summary>لمستخدمي Claude Code</summary>
 
 ```bash
-git clone https://github.com/A0794/khitab.git
+git clone https://github.com/AliAlmansour94/khitab.git
 cp -r khitab/khitab ~/.claude/skills/
 ```
 </details>
