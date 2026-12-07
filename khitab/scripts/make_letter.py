@@ -25,6 +25,12 @@
 """
 import argparse, datetime, json, os, sys
 
+for _s in (sys.stdout, sys.stderr):   # Windows consoles/pipes default to cp1252/cp1256
+    try:
+        _s.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+
 from docx import Document
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
