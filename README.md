@@ -40,7 +40,11 @@
 
 بعدها يعرض لك خطابًا تجريبيًا تتأكد منه، ويعطيك **نسخة من السكيل مخصصة لجهتك** (ملف `khitab.skill`). ترفعها مرة وحدة، وبعدها كل خطاب يطلع على كليشتك مباشرة.
 
-## التركيب (ضغطتين)
+## التركيب
+
+### الطريقة الأسهل
+
+**في Claude (الموقع أو التطبيق): ضغطتين**
 
 1. **اضغط الزر البنفسجي ١** فوق، وبينزل لك ملف `khitab.skill`.
 2. **اضغط الزر البرتقالي ٢**، بيفتح لك صفحة السكيلات في Claude. اضغط **+** ثم **Upload a skill** واختر الملف.
@@ -48,14 +52,27 @@
 
 > السكيلات تحتاج اشتراك Claude مدفوع. وإذا ما ظهرت الصفحة، فعّل السكيلات من الإعدادات أو اطلبها من مدير المؤسسة.
 
-<details>
-<summary>لمستخدمي Claude Code</summary>
+**في Claude Code: خله يثبّتها لك**
+
+افتح Claude Code، وانسخ النص هذا والصقه كامل:
+
+```
+ثبّت لي سكيل «خطاب» من https://github.com/AliAlmansour94/khitab
+1. نزّل آخر إصدار: https://github.com/AliAlmansour94/khitab/releases/latest/download/khitab.skill (ملف zip).
+2. فك ضغطه، وانسخ مجلد khitab إلى مجلد سكيلات المستخدم: ~/.claude/skills/ (وفي ويندوز C:\Users\<اسمي>\.claude\skills\). إذا فيه نسخة قديمة استبدلها، لكن خل ملف config.json القديم كما هو إذا كان معبأ.
+3. تأكد إن الملف ~/.claude/skills/khitab/SKILL.md موجود.
+4. تأكد إن Python 3 ومكتبة python-docx مثبتة (السكربت يحتاجها لبناء ملف Word). إذا ناقصة ثبّتها أو قل لي كيف خطوة خطوة.
+5. في الآخر قل لي: أعد تشغيل Claude Code واكتب /khitab
+```
+
+بيطلب منك إذن قبل كل أمر، فوافق.
+
+### أو يدويًا في Claude Code
 
 ```bash
 git clone https://github.com/AliAlmansour94/khitab.git
 cp -r khitab/khitab ~/.claude/skills/
 ```
-</details>
 
 ## أمثلة طلبات
 
@@ -71,18 +88,20 @@ khitab/
 ├── SKILL.md              تعليمات السكيل (بالعربي)
 ├── config.json           إعدادات الجهة (تتعبأ وقت الإعداد)
 ├── scripts/make_letter.py  يبني ملف الـ Word
+├── CHANGES.md            سجل التغييرات
 └── assets/               مكان الكليشة والختم والتوقيعات
 examples/
 ├── spec.example.json     مثال على معطيات خطاب
+├── config.example.json   مثال على إعدادات جهة معبأة
 ├── sample-letter.docx    خطاب نموذجي
 └── sample-letter.png
 ```
 
-تشغيل السكربت يدويًا (يحتاج Python و`python-docx`):
+تشغيل السكربت يدويًا بالمثال (يحتاج Python و`python-docx`)، والناتج `طلب زيارة.docx` في المجلد الحالي:
 
 ```bash
 pip install python-docx
-python3 khitab/scripts/make_letter.py examples/spec.example.json --config khitab/config.json
+python3 khitab/scripts/make_letter.py examples/spec.example.json --config examples/config.example.json
 ```
 
 ## ملاحظات
@@ -94,6 +113,12 @@ python3 khitab/scripts/make_letter.py examples/spec.example.json --config khitab
 ## المساهمة
 
 اقتراحاتكم وتحسيناتكم مرحب فيها: صيغ خطابات جديدة، أو أنواع شائعة في القطاع، أو تحسين التنسيق. افتح Issue أو Pull Request.
+
+## يتكامل مع
+
+- [**حوكمة**](https://github.com/AliAlmansour94/hawkama): محاضر المجلس واللجان، وتدقيق اللوائح على قواعد المركز الوطني.
+- [**Alto**](https://github.com/AliAlmansour94/alto): المساعد التنفيذي: المهام والتوجيهات في Notion، وملخص يومي وجلسة أسبوعية.
+- [**حركة**](https://github.com/AliAlmansour94/harakah): فيديوهات موشن جرافيك عمودية بهوية جهتك وتعليق صوتي (في Claude Code).
 
 ## الترخيص
 
