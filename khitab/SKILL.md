@@ -55,7 +55,12 @@ description: "يكتب الخطابات الرسمية العربية للجمع
    ```bash
    python3 -I scripts/make_letter.py spec.json
    ```
-   الحقول موثقة أعلى السكربت: `output, ref, date, date_text, subject, attachments, addressee, honorific, greeting, body, closing, signer, stamp, attachment_note`. مثال كامل في `examples/spec.example.json` بالمستودع.
+   الحقول موثقة أعلى السكربت: `output, ref, date, date_text, subject, attachments, addressee, honorific, greeting, body, closing, signer, stamp, attachment_note`. مثال مختصر:
+   ```json
+   {"output": "طلب زيارة.docx", "ref": "1024", "date": "2026-12-06", "subject": "طلب زيارة",
+    "addressee": "سعادة/ مدير عام التعليم بمنطقة القصيم",
+    "body": ["الفقرة الأولى…", "الفقرة الثانية…", {"lines": ["- سطر قصير.", "- سطر قصير آخر."]}]}
+   ```
    يحتاج `python-docx` (ثبّته بـ `pip install python-docx` إن لم يكن موجودًا).
 5. **تحقق**: حوّل لـ PDF بـ LibreOffice وشف الصفحة: صفحة واحدة، والحقول في أماكنها، والنص ما يغطي الكليشة. خط Sakkal Majalla غالبًا غير متوفر في بيئة العمل فالمعاينة أعرض قليلًا من الحقيقة؛ إذا فاض الخطاب لصفحتين اختصر النص.
 6. **سلّم** الملف، واعرض في المحادثة الفقرات فقط مع الرقم والموقّع، وسطرًا واحدًا لأي نقطة تحتاج تأكيد.

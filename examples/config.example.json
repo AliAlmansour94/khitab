@@ -1,0 +1,18 @@
+{
+  "configured": true,
+  "org_name": "جمعية المثال الأهلية",
+  "letterhead_docx": "",
+  "header_image": "",
+  "footer_image": "",
+  "stamp_image": "",
+  "font": "Sakkal Majalla",
+  "font_size": 15,
+  "ref_prefix": "",
+  "signers": {
+    "ceo": {"title": "الرئيس التنفيذي", "name": "أ. خالد بن محمد العبدالله", "signature_image": "", "when": "المخاطبات الخارجية"}
+  },
+  "default_signer": "ceo",
+  "closing": "نثمن لكم اهتمامكم وحرصكم المستمر، سائلين المولى عز وجل التوفيق للجميع.",
+  "farewell": "وتقبلوا خالص تحياتنا،،",
+  "style_notes": []
+}
